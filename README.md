@@ -1,33 +1,32 @@
 # NeuroFlow AI
 
-AI-powered SaaS platform — chat, file analysis, analytics, team collaboration, subscriptions, and API keys.
+AI SaaS dashboard — chat, files, analytics, team, billing.
 
-## Tech Stack
+---
 
-- **Frontend:** Next.js 16, TypeScript, Tailwind CSS, Framer Motion, Recharts, Zustand
-- **Auth:** NextAuth.js (Google, GitHub, Email/Password)
-- **Database:** MongoDB + Mongoose
-- **AI:** OpenAI API
-- **Payments:** Stripe
-- **Backend:** Express (optional companion server)
+## Requirements
 
-## Quick Start
+- Node.js 18+
+- MongoDB (local or Atlas cloud)
 
-### 1. Install dependencies
+---
+
+## Step 1 — Install
 
 ```bash
+cd "NeuroFlow Ai"
 npm install
 ```
 
-### 2. Environment variables
+---
 
-Copy `.env.example` to `.env.local`:
+## Step 2 — Environment file
 
 ```bash
 cp .env.example .env.local
 ```
 
-Minimum for local dev:
+Open `.env.local` and add:
 
 ```env
 MONGODB_URI=mongodb://localhost:27017/neuroflow
@@ -36,74 +35,120 @@ AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-Generate `AUTH_SECRET`:
+Generate secret:
 
 ```bash
 openssl rand -base64 32
 ```
 
-### 3. Start MongoDB
+Copy output → paste as `AUTH_SECRET`.
+
+---
+
+## Step 3 — MongoDB
+
+### Option A — Local (Mac)
 
 ```bash
-# macOS with Homebrew
 brew services start mongodb-community
 ```
 
-### 4. Run the app
+Use this URL in `.env.local`:
+
+```
+mongodb://localhost:27017/neuroflow
+```
+
+### Option B — Cloud (MongoDB Atlas)
+
+1. Create free cluster at [mongodb.com/atlas](https://www.mongodb.com/cloud/atlas)
+2. Copy connection string
+3. Put in `.env.local`:
+
+```
+mongodb+srv://USERNAME:PASSWORD@cluster0.xxxxx.mongodb.net/neuroflow
+```
+
+Replace `USERNAME` and `PASSWORD` with your Atlas user.
+
+---
+
+## Step 4 — Run project
 
 ```bash
-# Next.js + Express API
 npm run dev
-
-# Next.js only
-npm run dev:next
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open: **http://localhost:3000**
 
-## Features
+---
 
-| Feature | Route |
-|---------|-------|
-| Landing page | `/` |
-| Login / Signup | `/login`, `/signup` |
-| Dashboard | `/dashboard` |
-| AI Chat | `/chat` |
-| Files | `/files` |
-| Analytics | `/analytics` |
-| Team | `/team` |
-| Billing | `/billing` |
-| API Keys | `/api-keys` |
-| Settings | `/settings` |
+## Step 5 — Test
 
-## Optional Integrations
+1. Go to **http://localhost:3000**
+2. Click **Sign Up** → create account
+3. Open **Dashboard**, **AI Chat**, **Files**
 
-- **OpenAI:** Set `OPENAI_API_KEY` for real AI responses (demo mode works without it)
-- **Stripe:** Set Stripe keys for checkout
-- **OAuth:** Add Google/GitHub credentials
+---
 
-## Project Structure
+## Vercel deploy (production)
 
-```
-src/
-├── app/           # Next.js pages & API routes
-├── components/    # UI & layout components
-├── features/      # Feature modules (chat, etc.)
-├── hooks/         # Custom hooks
-├── lib/           # Utilities, auth, DB
-├── server/models/ # Mongoose models
-├── store/         # Zustand state
-└── types/         # TypeScript types
-server/            # Express API (port 4000)
+In Vercel → Settings → Environment Variables:
+
+```env
+AUTH_SECRET=your-secret
+AUTH_TRUST_HOST=true
+AUTH_URL=https://your-app.vercel.app
+NEXT_PUBLIC_APP_URL=https://your-app.vercel.app
+MONGODB_URI=mongodb+srv://USER:PASS@cluster....mongodb.net/neuroflow
 ```
 
-## Keyboard Shortcuts
+Use **Atlas URL** on Vercel (not localhost).  
+Do **not** set `NEXT_PUBLIC_API_URL`.
 
-- `Ctrl+K` / `Cmd+K` — Command palette
+Then **Redeploy**.
 
-## Build
+---
+
+## Useful URLs (local)
+
+| Page      | URL                              |
+|-----------|----------------------------------|
+| Home      | http://localhost:3000            |
+| Login     | http://localhost:3000/login    |
+| Signup    | http://localhost:3000/signup   |
+| Dashboard | http://localhost:3000/dashboard|
+| AI Chat   | http://localhost:3000/chat     |
+
+---
+
+## MongoDB URLs (copy-paste)
+
+**Local:**
+```
+mongodb://localhost:27017/neuroflow
+```
+
+**Atlas (example):**
+```
+mongodb+srv://myuser:mypassword@cluster0.abc123.mongodb.net/neuroflow
+```
+
+---
+
+## Build for production
 
 ```bash
 npm run build
 npm start
 ```
+
+---
+
+## Common issues
+
+| Problem | Fix |
+|---------|-----|
+| Chat/Files not working | Remove `NEXT_PUBLIC_API_URL` from `.env.local` |
+| Signup fails | Start MongoDB or use Atlas URL |
+| Port 3000 busy | Run `lsof -ti:3000 \| xargs kill -9` then `npm run dev` |

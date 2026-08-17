@@ -14,6 +14,7 @@ const protectedRoutes = [
 const authRoutes = ["/login", "/signup", "/forgot-password"];
 
 export const authConfig = {
+  trustHost: true,
   pages: {
     signIn: "/login",
     newUser: "/signup",
